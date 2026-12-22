@@ -1,4 +1,4 @@
-<img src="banner-pozos.svg" alt="Pozos que se paran en Golfo San Jorge" width="100%">
+<img src="banner-pozos.svg?v=2" alt="Pozos que se paran en Golfo San Jorge" width="100%">
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-2F4F46) ![Python](https://img.shields.io/badge/Python-pandas-2F4F46) ![Orange](https://img.shields.io/badge/Orange-modelo-2F4F46) ![estado](https://img.shields.io/badge/estado-terminado-4B5563) [![portfolio](https://img.shields.io/badge/ver%20en%20el-portfolio-8FA89B)](https://soto-noelia.github.io/proyecto-pozos.html)
 
