@@ -58,6 +58,7 @@ Todo esto son **asociaciones, no causas**: los datos no dicen por qué se para u
 - **Los porcentajes de pozos y producción se calculan sobre los tres grupos comparados**, no sobre todos los pozos de la cuenca.
 - **Comparación entre meses:** uso la producción total y verifico cada caída con la producción por día, porque los meses no tienen la misma cantidad de días.
 - **Valores negativos:** hay 5 registros con producción de petróleo negativa. Los dejé porque suman menos de 0,2 m³ sobre 46,6 millones.
+- **Valores vacíos:** no completé ni borré valores vacíos porque no afectan el análisis: los estados vacíos (22 filas) quedan fuera de los grupos comparados y las columnas con muchos vacíos (subtipo de recurso, clasificación) no las usé.
 - **Chequeo de la definición:** como el grupo "parado" incluye el estado "Parado Alta Relación Agua/Petróleo", revisé si eso explicaba la diferencia de agua. Solo 16 de los 1.056 pozos con parada real pasaron por ese estado, y sin ellos la diferencia se mantiene (24,2 contra 11,7).
 
 ## Limitaciones
