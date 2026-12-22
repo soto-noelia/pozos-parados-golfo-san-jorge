@@ -1,26 +1,22 @@
 <img src="banner-pozos.svg" alt="Pozos que se paran en Golfo San Jorge" width="100%">
 
-![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-2F4F46) ![Python](https://img.shields.io/badge/Python-pandas-2F4F46) ![Orange](https://img.shields.io/badge/Orange-modelo-2F4F46) ![estado](https://img.shields.io/badge/estado-terminado-4B5563) [![portfolio](https://img.shields.io/badge/ver%20en%20el-portfolio-8FA89B)](LINK_DE_TU_PORTFOLIO)
+![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-2F4F46) ![Python](https://img.shields.io/badge/Python-pandas-2F4F46) ![Orange](https://img.shields.io/badge/Orange-modelo-2F4F46) ![estado](https://img.shields.io/badge/estado-terminado-4B5563) [![portfolio](https://img.shields.io/badge/ver%20en%20el-portfolio-8FA89B)](https://soto-noelia.github.io/proyecto-pozos.html)
 
 Análisis con datos públicos de la Secretaría de Energía: en qué se diferencian los pozos de petróleo que se paran de los que siguen produciendo en Golfo San Jorge, y cuáles vuelven a producir.
 
 ![Dashboard](dashboard.png)
-# Pozos que se paran en Golfo San Jorge (2025)
 
-Análisis en Power BI con datos públicos de la Secretaría de Energía de Argentina.
-
-
-## El problema
+## `01` El problema
 
 Viví muchos años en el sur y siempre me llamó la atención la cantidad de pozos parados. Con los datos de la Secretaría de Energía de 2025 vi que el país terminó el año produciendo más petróleo con menos pozos, pero esa suba está en la Cuenca Neuquina: es la única donde la producción sube. En Golfo San Jorge bajaron la producción y la cantidad de pozos que sacan petróleo. Además, muchos pozos se paran durante el año: algunos vuelven a producir y otros no.
 
 Las empresas que operan en la cuenca tienen que decidir todo el tiempo qué pozos siguen, cuáles reparan y cuáles dejan de operar. Saber en qué se diferencian los pozos que se paran de los que siguen produciendo puede ayudar a detectar a tiempo cuáles muestran señales parecidas y a ordenar a qué pozos conviene mirar primero.
 
-## La pregunta
+## `02` La pregunta
 
 **En Golfo San Jorge, ¿en qué se diferencian los pozos que se pararon en 2025 de los que siguieron produciendo?**
 
-## Hallazgos
+## `03` Hallazgos
 
 - **Producían menos.** El pozo típico con parada real sacaba 20,7 m³ de petróleo por mes, contra 44,9 m³ del que siguió produciendo.
 - **Sacaban más agua.** El pozo típico con parada real sacaba 24,2 m³ de agua por cada m³ de petróleo, contra 11,7 del que siguió produciendo.
@@ -31,14 +27,14 @@ Las empresas que operan en la cuenca tienen que decidir todo el tiempo qué pozo
 
 Todo esto son **asociaciones, no causas**: los datos no dicen por qué se para un pozo.
 
-## Datos
+## `04` Datos
 
 - **Fuente:** Secretaría de Energía, *Producción de petróleo y gas por pozo (Capítulo IV)*, archivo 2025. [datos.gob.ar](https://datos.gob.ar/dataset/energia-produccion-petroleo-gas-por-pozo-capitulo-iv). Licencia Creative Commons Atribución.
 - 991.936 filas (una por pozo y mes), 83.172 pozos, 12 meses.
 - El CSV original pesa unos 290 MB y no está en este repositorio: se descarga desde el enlace.
 - Antes de analizar, comparé los totales de Power BI con los calculados por otro camino (Python/pandas): filas, pozos y sumas de petróleo, gas y agua coinciden.
 
-## Cómo lo hice
+## `05` Cómo lo hice
 
 1. **Control:** carga del CSV en Power Query, tipos de dato puestos a mano y verificación de totales.
 2. **Exploración:** producción por mes, estados de los pozos, conteos de pozos y producción por cuenca.
@@ -46,7 +42,7 @@ Todo esto son **asociaciones, no causas**: los datos no dicen por qué se para u
 4. **Análisis:** comparación entre grupos con medidas y columnas en DAX.
 5. **Revisión:** busqué el mejor argumento en contra de cada hallazgo y chequeé el más expuesto.
 
-## Decisiones de análisis
+## `06` Decisiones de análisis
 
 - **Solo Golfo San Jorge y solo pozos de petróleo.** El total del país mezcla dos historias opuestas: la Neuquina crece y las otras cuencas bajan. Quedan afuera inyectores, sumideros y pozos de gas.
 - **Pozo de petróleo = figuró como "Petrolífero" al menos un mes de 2025.** En diciembre unos 5.000 pozos de la cuenca pasaron a figurar como petrolíferos (un cambio de clasificación, no pozos nuevos). Si filtraba mes por mes, esos pozos "aparecían" en diciembre.
@@ -67,7 +63,7 @@ Todo esto son **asociaciones, no causas**: los datos no dicen por qué se para u
 - **Valores vacíos:** no completé ni borré valores vacíos porque no afectan el análisis: los estados vacíos (22 filas) quedan fuera de los grupos comparados y las columnas con muchos vacíos (subtipo de recurso, clasificación) no las usé. Hay 2 valores negativos de agua que no revisé; con medianas por pozo no cambian el resultado.
 - **Chequeo de la definición:** como el grupo "parado" incluye el estado "Parado Alta Relación Agua/Petróleo", revisé si eso explicaba la diferencia de agua. Solo 16 de los 1.056 pozos con parada real pasaron por ese estado, y sin ellos la diferencia se mantiene (24,2 contra 11,7).
 
-## Limitaciones
+## `07` Limitaciones
 
 - Muestra asociaciones, no causas. La base casi nunca dice por qué se paró un pozo.
 - Un solo año y una sola cuenca. Con un solo año no se sabe cuánto varía normalmente la producción.
@@ -80,7 +76,7 @@ Todo esto son **asociaciones, no causas**: los datos no dicen por qué se para u
 - Si en el tablero se filtra un yacimiento con pocos pozos, las medianas se calculan con pocos datos.
 - En julio de 2025 hay unos 620 pozos informados menos en todo el país y en agosto vuelven a aparecer; no revisé si pasa lo mismo en la cuenca ni lo corregí.
 
-## Parte 2: ¿qué pozos parados vuelven a producir?
+## `08` Parte 2: ¿qué pozos parados vuelven a producir?
 
 **Pregunta:** de los pozos con parada real que seguían parados en diciembre de 2025, ¿qué diferencia a los que volvieron a producir en 2026 de los que no?
 
@@ -102,15 +98,15 @@ Todo esto son **asociaciones, no causas**: los datos no dicen por qué se para u
 - 2026 llega hasta octubre: un pozo que volvió en noviembre o diciembre cuenta como "no volvió".
 - El estado de cada pozo lo declara la empresa.
 
-## Cómo usé IA
+## `09` Cómo usé IA
 
 Usé Claude como revisor: le pedía que buscara errores, que verificara mis números por otro camino y que me diera el mejor argumento en contra de cada conclusión.
 
-## Herramientas
+## `10` Herramientas
 
 Power BI (Power Query y DAX), Python (pandas) y Orange.
 
-## Próximos pasos
+## `11` Próximos pasos
 
 - Sumar la edad del pozo (padrón con fecha de primera producción).
 - Reproducir el modelo en Python con scikit-learn.
