@@ -2,7 +2,6 @@
 
 Análisis en Power BI con datos públicos de la Secretaría de Energía de Argentina.
 
-![Dashboard](dashboard.png)
 
 ## El problema
 
