@@ -4,7 +4,6 @@
 
 Análisis con datos públicos de la Secretaría de Energía: en qué se diferencian los pozos de petróleo que se paran de los que siguen produciendo en Golfo San Jorge, y cuáles vuelven a producir.
 
-![Dashboard](dashboard.png)
 
 ## `01` El problema
 
