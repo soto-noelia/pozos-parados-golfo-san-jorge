@@ -1,3 +1,10 @@
+<img src="banner-pozos.svg" alt="Pozos que se paran en Golfo San Jorge" width="100%">
+
+![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-2F4F46) ![Python](https://img.shields.io/badge/Python-pandas-2F4F46) ![Orange](https://img.shields.io/badge/Orange-modelo-2F4F46) ![estado](https://img.shields.io/badge/estado-terminado-4B5563) [![portfolio](https://img.shields.io/badge/ver%20en%20el-portfolio-8FA89B)](LINK_DE_TU_PORTFOLIO)
+
+Análisis con datos públicos de la Secretaría de Energía: en qué se diferencian los pozos de petróleo que se paran de los que siguen produciendo en Golfo San Jorge, y cuáles vuelven a producir.
+
+![Dashboard](dashboard.png)
 # Pozos que se paran en Golfo San Jorge (2025)
 
 Análisis en Power BI con datos públicos de la Secretaría de Energía de Argentina.
