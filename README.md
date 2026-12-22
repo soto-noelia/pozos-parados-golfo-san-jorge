@@ -58,7 +58,7 @@ Todo esto son **asociaciones, no causas**: los datos no dicen por qué se para u
 - **Los porcentajes de pozos y producción se calculan sobre los tres grupos comparados**, no sobre todos los pozos de la cuenca.
 - **Comparación entre meses:** uso la producción total y verifico cada caída con la producción por día, porque los meses no tienen la misma cantidad de días.
 - **Valores negativos:** hay 5 registros con producción de petróleo negativa. Los dejé porque suman menos de 0,2 m³ sobre 46,6 millones.
-- **Valores vacíos:** no completé ni borré valores vacíos porque no afectan el análisis: los estados vacíos (22 filas) quedan fuera de los grupos comparados y las columnas con muchos vacíos (subtipo de recurso, clasificación) no las usé.
+- **Valores vacíos:** no completé ni borré valores vacíos porque no afectan el análisis: los estados vacíos (22 filas) quedan fuera de los grupos comparados y las columnas con muchos vacíos (subtipo de recurso, clasificación) no las usé. Hay 2 valores negativos de agua que no revisé; con medianas por pozo no cambian el resultado.
 - **Chequeo de la definición:** como el grupo "parado" incluye el estado "Parado Alta Relación Agua/Petróleo", revisé si eso explicaba la diferencia de agua. Solo 16 de los 1.056 pozos con parada real pasaron por ese estado, y sin ellos la diferencia se mantiene (24,2 contra 11,7).
 
 ## Limitaciones
@@ -74,16 +74,37 @@ Todo esto son **asociaciones, no causas**: los datos no dicen por qué se para u
 - Si en el tablero se filtra un yacimiento con pocos pozos, las medianas se calculan con pocos datos.
 - En julio de 2025 hay unos 620 pozos informados menos en todo el país y en agosto vuelven a aparecer; no revisé si pasa lo mismo en la cuenca ni lo corregí.
 
+## Parte 2: ¿qué pozos parados vuelven a producir?
+
+**Pregunta:** de los pozos con parada real que seguían parados en diciembre de 2025, ¿qué diferencia a los que volvieron a producir en 2026 de los que no?
+
+**Cómo lo hice:** en Python (pandas) repetí los grupos de la parte 1 (los números coinciden con Power BI) y armé una tabla con una fila por pozo y sus características de 2025. Con los datos de 2026 (enero a octubre) marqué si cada pozo volvió a producir. Después comparé modelos en Orange con validación cruzada (10 partes).
+
+**Resultados:**
+- **Casi la mitad volvió.** De 559 pozos parados 3 meses o más que seguían parados en diciembre, 243 (43,5%) volvieron a producir en 2026.
+- **Un modelo le gana a la regla simple.** "El que está parado sigue parado" acierta el 56,5%. Una regresión logística, sin usar la empresa, acierta el 67,8% (AUC 0,75).
+- **La empresa aporta poco.** Con la empresa como variable, el acierto sube a 70,5%. Elegí el modelo sin empresa para que no dependa de la política de cada operadora: si un área cambia de manos, un modelo basado en la empresa deja de servir.
+- **Qué pozos vuelven** (árbol de decisión, para explicar):
+  - Los que produjeron más de 4 meses en 2025, estaban parados transitoriamente, producían más de unos 40 m³ por mes y sacaban poca agua: volvió el 95% (38 de 40).
+  - Los que estaban en espera de reparación, en reparación o parados por alta relación agua/petróleo: no volvió casi ninguno (45 de 46).
+- **"En espera de reparación" casi nunca vuelve** (1 de 30). Los datos no dicen por qué.
+- **El agua sola casi no predice si un pozo vuelve**, pero combinada con la producción sí importa.
+
+**Limitaciones de esta parte:**
+- 559 pozos son pocos: las diferencias chicas entre modelos pueden ser casualidad, y la regla del 95% sale de 40 pozos.
+- Es una sola camada de pozos (parados en 2025). No pude probar el modelo con otra camada (por ejemplo, entrenar con 2024 y probar con 2025).
+- 2026 llega hasta octubre: un pozo que volvió en noviembre o diciembre cuenta como "no volvió".
+- El estado de cada pozo lo declara la empresa.
+
 ## Cómo usé IA
 
 Usé Claude como revisor: le pedía que buscara errores, que verificara mis números por otro camino y que me diera el mejor argumento en contra de cada conclusión.
 
 ## Herramientas
 
-Power BI (Power Query y DAX).
+Power BI (Power Query y DAX), Python (pandas) y Orange.
 
 ## Próximos pasos
 
-- Usar los datos de 2026 para ver qué pasó después con los pozos que se pararon: ¿qué diferencia a los que volvieron a producir de los que no?
-- Reproducir el análisis en Python (pandas) y probar un modelo en Orange, comparándolo contra una regla simple.
 - Sumar la edad del pozo (padrón con fecha de primera producción).
+- Reproducir el modelo en Python con scikit-learn.
